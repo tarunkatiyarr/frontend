@@ -12,5 +12,22 @@ export class Venue {
   city = 'Auarl';
 
   // Replace this with the actual Google Maps location link.
-  mapUrl = 'https://maps.app.goo.gl/kZUTV9YqjCKUV6fp7';
+
+  mapUrlAndroid = 'https://maps.app.goo.gl/kZUTV9YqjCKUV6fp7';
+  mapUrlIOS = 'https://maps.app.goo.gl/kZUTV9YqjCKUV6fp7';
+
+  getMapUrl(): string {
+    const userAgent = navigator.userAgent || navigator.vendor;
+
+    if (/android/i.test(userAgent)) {
+      return this.mapUrlAndroid;
+    }
+
+    if (/iPad|iPhone|iPod/i.test(userAgent)) {
+      return this.mapUrlIOS;
+    }
+
+    // Desktop and other devices
+    return this.mapUrlAndroid;
+  }
 }
