@@ -14,7 +14,7 @@ export class Venue {
   // Replace this with the actual Google Maps location link.
 
   mapUrlAndroid = 'https://maps.app.goo.gl/kZUTV9YqjCKUV6fp7';
-  mapUrlIOS = 'https://maps.app.goo.gl/kZUTV9YqjCKUV6fp7';
+  mapUrlIOS = 'https://maps.apple/p/McIywh0LjBQavn';
 
   getMapUrl(): string {
     const userAgent = navigator.userAgent || navigator.vendor;
