@@ -7,10 +7,10 @@ import { Component } from '@angular/core';
   templateUrl: './venue.html',
 })
 export class Venue {
-  venueName = 'Wedding Venue';
-  address = 'Add your complete wedding venue address';
-  city = 'Farrukhabad, Uttar Pradesh';
+  venueName = 'Om Party Lawn';
+  address = ' Uttar Pradesh';
+  city = 'Auarl';
 
   // Replace this with the actual Google Maps location link.
-  mapUrl = 'https://www.google.com/maps';
+  mapUrl = 'https://maps.app.goo.gl/kZUTV9YqjCKUV6fp7';
 }
