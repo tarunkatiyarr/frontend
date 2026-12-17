@@ -12,7 +12,7 @@ export class Events {
       title: 'Haldi Ceremony',
       date: '26 February 2027',
       time: '10:00 AM onwards',
-      venue: 'Wedding Venue',
+      venue: 'Barhpur, Farrukhabad',
       description: 'A beautiful celebration filled with love, laughter and the colours of turmeric.',
       icon: '🌼'
     },
@@ -20,7 +20,7 @@ export class Events {
       title: 'Mehndi Ceremony',
       date: '26 February 2027',
       time: '4:00 PM onwards',
-      venue: 'Wedding Venue',
+      venue: 'Barhpur, Farrukhabad',
       description: 'An evening of music, colours and beautiful mehndi designs.',
       icon: '🌿'
     },
@@ -28,18 +28,18 @@ export class Events {
       title: 'Wedding Ceremony',
       date: '27 February 2027',
       time: '6:00 PM onwards',
-      venue: 'Wedding Venue',
+      venue: 'OM Party Lawn, Araul',
       description: 'Together with our families, we invite you to celebrate our forever.',
       icon: '💍'
     },
-    {
-      title: 'Reception',
-      date: '28 February 2027',
-      time: '7:00 PM onwards',
-      venue: 'Wedding Venue',
-      description: 'Join us for an evening of celebration, dinner and blessings.',
-      icon: '✨'
-    }
+    // {
+    //   title: 'Reception',
+    //   date: '28 February 2027',
+    //   time: '7:00 PM onwards',
+    //   venue: 'Wedding Venue',
+    //   description: 'Join us for an evening of celebration, dinner and blessings.',
+    //   icon: '✨'
+    // }
   ];
 
 }
