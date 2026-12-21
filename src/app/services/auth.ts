@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../enviroment/enviroment';
 
 export interface LoginResponse {
     success: boolean;
@@ -19,7 +20,7 @@ export interface LoginResponse {
 export class AuthService {
     private http = inject(HttpClient);
 
-    private apiUrl = 'http://localhost:5000/api/auth';
+    private apiUrl = `${environment.apiUrl}/auth`;
 
     login(data: { email: string; password: string }): Observable<LoginResponse> {
         return this.http.post<LoginResponse>(

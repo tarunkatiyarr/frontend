@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../enviroment/enviroment';
 
 export interface DashboardStats {
     totalResponses: number;
@@ -24,7 +25,8 @@ export interface Rsvp {
 })
 export class AdminService {
     private http = inject(HttpClient);
-    private apiUrl = 'http://localhost:5000/api/admin';
+    // private apiUrl = 'http://localhost:5000/api/admin';
+    private apiUrl = `${environment.apiUrl}/admin`;
 
     private getHeaders(): HttpHeaders {
         const token = sessionStorage.getItem('adminToken');
