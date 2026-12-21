@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'https://tarundikshawedapi.netlify.app/api'
+  apiUrl: 'https://tarundwedapi.netlify.app/api'
 };
