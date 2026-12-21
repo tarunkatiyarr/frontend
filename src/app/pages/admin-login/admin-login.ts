@@ -25,7 +25,7 @@ export class AdminLogin {
     this.errorMessage = '';
 
     this.authService.login({
-      email: this.email,
+      email: this.email.trim(),
       password: this.password
     }).subscribe({
       next: (response) => {
