@@ -1,34 +1,34 @@
-import { Service } from '@angular/core';
-
 
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 export interface Rsvp {
-    name: string;
-    phone: string;
-    attendance: 'yes' | 'no';
-    guests: number;
-    message: string;
-    location?: {
-        latitude: number;
-        longitude: number;
-        accuracy: number;
-    };
+  name: string;
+  attendance: string;
+  message?: string;
 }
 
+export interface RsvpResponse {
+  success: boolean;
+  message: string;
+  data?: any;
+}
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
 export class RsvpService {
 
-    private http = inject(HttpClient);
+  private http = inject(HttpClient);
 
-    private apiUrl = `${environment.apiUrl}/rsvp`;
+  private apiUrl = `${environment.apiUrl}/rsvp`;
 
-    submitRsvp(data: Rsvp) {
-        return this.http.post(this.apiUrl, data);
-    }
+  submitRsvp(data: Rsvp): Observable<RsvpResponse> {
+    return this.http.post<RsvpResponse>(
+      this.apiUrl,
+      data
+    );
+  }
 }

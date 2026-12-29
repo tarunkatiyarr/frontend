@@ -7,39 +7,36 @@ import { Component } from '@angular/core';
   templateUrl: './events.html',
 })
 export class Events {
-  weddingEvents = [
-    {
-      title: 'Haldi Ceremony',
-      date: '26 February 2027',
-      time: '10:00 AM onwards',
-      venue: 'Barhpur, Farrukhabad',
-      description: 'A beautiful celebration filled with love, laughter and the colours of turmeric.',
-      icon: '🌼'
-    },
-    {
-      title: 'Mehndi Ceremony',
-      date: '26 February 2027',
-      time: '4:00 PM onwards',
-      venue: 'Barhpur, Farrukhabad',
-      description: 'An evening of music, colours and beautiful mehndi designs.',
-      icon: '🌿'
-    },
-    {
-      title: 'Wedding Ceremony',
-      date: '27 February 2027',
-      time: '6:00 PM onwards',
-      venue: 'OM Party Lawn, Araul',
-      description: 'Together with our families, we invite you to celebrate our forever.',
-      icon: '💍'
-    },
-    // {
-    //   title: 'Reception',
-    //   date: '28 February 2027',
-    //   time: '7:00 PM onwards',
-    //   venue: 'Wedding Venue',
-    //   description: 'Join us for an evening of celebration, dinner and blessings.',
-    //   icon: '✨'
-    // }
-  ];
+
+weddingEvents = [
+  {
+    title: 'Haldi Ceremony',
+    date: '26 February 2027',
+    time: '10:00 AM onwards',
+    venue: 'Barhpur, Farrukhabad',
+    description: 'A beautiful celebration filled with love, laughter and the colours of turmeric.',
+    icon: '🌼',
+    quote: 'हल्दी के रंग में रंग जाएँ खुशियाँ, हर चेहरे पर मुस्कान सज जाए।'
+  },
+  {
+    title: 'Mehndi Ceremony',
+    date: '26 February 2027',
+    time: '4:00 PM onwards',
+    venue: 'Barhpur, Farrukhabad',
+    description: 'An evening of music, colours and beautiful mehndi designs.',
+    icon: '🌿',
+    quote: 'हाथों की मेहंदी में सजेगा प्यार, यादगार बनेगा ये खूबसूरत त्योहार।'
+  },
+  {
+    title: 'Wedding Ceremony',
+    date: '27 February 2027',
+    time: '6:00 PM onwards',
+    venue: 'OM Party Lawn, Araul',
+    description: 'Together with our families, we invite you to celebrate our forever.',
+    icon: '💍',
+    quote: 'सात फेरों का पवित्र बंधन, दो दिलों का जीवनभर का संगम।'
+  }
+];
+
 
 }

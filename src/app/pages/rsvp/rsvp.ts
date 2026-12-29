@@ -1,122 +1,88 @@
+
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RsvpService, Rsvp as RsvpData } from '../../services/rsvp';
+import { RsvpService } from '../../services/rsvp';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  imports: [FormsModule],
   selector: 'app-rsvp',
-  styleUrl: './rsvp.css',
+  standalone: true,
+  imports: [FormsModule],
   templateUrl: './rsvp.html',
+  styleUrl: './rsvp.css'
 })
-
 export class Rsvp {
 
   private rsvpService = inject(RsvpService);
+  private toastr = inject(ToastrService);
 
-  guest: RsvpData = {
+  guest = {
     name: '',
-    phone: '',
-    attendance: 'yes',
-    guests: 1,
+    attendance: '',
     message: ''
   };
 
-  shareLocation = false;
   submitted = false;
   loading = false;
   errorMessage = '';
 
   submitRsvp() {
+
     if (this.loading) return;
+
+    // Basic validation
+    if (!this.guest.name.trim()) {
+      this.errorMessage = 'Please enter your name.';
+      return;
+    }
+
+    if (!this.guest.attendance) {
+      this.errorMessage = 'Please select your attendance.';
+      return;
+    }
 
     this.loading = true;
     this.errorMessage = '';
 
-    if (this.shareLocation) {
-      if (!navigator.geolocation) {
-        this.submitData();
-        return;
-      }
+    const rsvpData = {
+      name: this.guest.name.trim(),
+      attendance: this.guest.attendance,
+      message: this.guest.message.trim()
+    };
 
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          this.guest.location = {
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude,
-            accuracy: position.coords.accuracy
-          };
+    this.rsvpService.submitRsvp(rsvpData).subscribe({
 
-          this.submitData();
-        },
-        () => {
-          // GPS unavailable or permission denied.
-          // Continue without GPS coordinates.
-          this.submitData();
-        },
-        {
-          enableHighAccuracy: true,
-          timeout: 10000,
-          maximumAge: 60000
+      next: (response) => {
+        if (response.success) {
+          this.submitted = true;
+          this.toastr.success(
+            'Your RSVP has been submitted successfully!',
+            'Thank You!'
+          );
+        } else {
+          this.errorMessage = response.message || 'Unable to submit RSVP.';
         }
-      );
 
-    } else {
-      this.submitData();
-    }
-  }
+        this.loading = false;
+      },
 
-  private submitData() {
-    if (this.loading) return;
+      error: (error) => {
+        console.error('RSVP submission error:', error);
 
-  this.loading = true;
-  this.errorMessage = '';
+        this.errorMessage =
+          error.error?.message || 'Something went wrong. Please try again.';
+        this.toastr.error(
+          'Something went wrong. Please try again.',
+          'Error'
+        );
 
-  if (!navigator.geolocation) {
-    this.loading = false;
-    this.errorMessage = 'Your browser does not support GPS location.';
-    return;
-  }
-
-  navigator.geolocation.getCurrentPosition(
-    (position) => {
-      this.guest.location = {
-        latitude: position.coords.latitude,
-        longitude: position.coords.longitude,
-        accuracy: position.coords.accuracy
-      };
-
-      this.submitData();
-    },
-
-    (error) => {
-      this.loading = false;
-
-      switch (error.code) {
-        case error.PERMISSION_DENIED:
-          this.errorMessage =
-            'Please allow location permission to submit your RSVP.';
-          break;
-
-        case error.POSITION_UNAVAILABLE:
-          this.errorMessage =
-            'Your location is unavailable. Please enable GPS and try again.';
-          break;
-
-        case error.TIMEOUT:
-          this.errorMessage =
-            'Location request timed out. Please try again.';
-          break;
-
-        default:
-          this.errorMessage = 'Unable to access your location.';
+        this.loading = false;
       }
-    },
 
-    {
-      enableHighAccuracy: true,
-      timeout: 15000,
-      maximumAge: 0
-    }
-  );
+    });
   }
 }
+
+
+
+
